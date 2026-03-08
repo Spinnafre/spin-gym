@@ -22,7 +22,7 @@ const app = fastify({
 });
 
 app.register(fastifyCors, {
-  origin: env.CLIENT_ORIGIN,
+  origin: [env.CLIENT_ORIGIN],
   // methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   // allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
   credentials: true,
@@ -52,7 +52,7 @@ app.register(fastifySwagger, {
 await app.register(fastifyApiReference, {
   routePrefix: "/docs",
   configuration: {
-    servers: [
+    sources: [
       {
         title: "Spin Gym API",
         slug: "spin-gym-api",
